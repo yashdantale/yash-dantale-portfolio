@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowDownRight, ArrowUpRight, ArrowRight, Mail, Menu, X, Download, Database, Layers3, Workflow, Sparkles } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, ArrowRight, Mail, Menu, X, Database, Layers3, Workflow, Sparkles } from "lucide-react";
 import { GlassBadge, GlassButton, GlassActionButton, GlassButtonGroup, GlassButtonGroupItem, GlassCard, GlassLayer, GlassSearch, GlassTabs } from "@/components/liquid-glass";
 
 const roles = [
