@@ -546,3 +546,207 @@ html, body { max-width: 100%; overflow-x: clip; }
     height: 100%;
   }
 }
+
+
+/* V15.6 — contrast, motion and touch-first polish across the full mobile experience. */
+@media (max-width: 760px) {
+  /* Reveal is a viewport observer; the actual glass must be the card itself, not its wrapper. */
+  .reveal-glass-wrap {
+    min-width: 0;
+    overflow: visible;
+  }
+  .mobile-glass-surface {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid rgba(220,255,230,.20);
+    border-radius: 24px;
+    background: rgba(19,29,24,.52);
+    color: #edf5ed;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.18),
+      inset 0 -1px 0 rgba(255,255,255,.035),
+      0 18px 42px rgba(0,0,0,.20);
+    -webkit-backdrop-filter: blur(18px) saturate(155%);
+    backdrop-filter: blur(18px) saturate(155%);
+  }
+  .mobile-glass-surface > :not(canvas) {
+    position: relative;
+    z-index: 1;
+  }
+  .mobile-glass-surface[data-glass-ready] {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+  .role-row.mobile-glass-surface {
+    display: grid;
+    padding: 22px 18px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(220,255,230,.20);
+  }
+  .featured-card.mobile-glass-surface,
+  .build-card.mobile-glass-surface,
+  .analytics-card.mobile-glass-surface,
+  .flow-panel.mobile-glass-surface {
+    border-radius: 24px;
+    margin-block: 5px;
+  }
+  .featured-card.mobile-glass-surface:before { opacity: .22; }
+  .featured-card.mobile-glass-surface:active:before { opacity: .75; }
+
+  /* Skill labels were pale on the pale toolkit background. Restore strong contrast. */
+  .toolkit-stack { min-width: 0; }
+  .tool-cloud {
+    position: relative;
+    gap: 10px;
+    padding: 18px;
+    border: 1px solid rgba(69,105,76,.22);
+    border-radius: 26px;
+    background:
+      radial-gradient(ellipse at 15% 0%, rgba(255,255,255,.58), transparent 58%),
+      rgba(255,255,255,.16);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.48), 0 18px 38px rgba(54,83,58,.10);
+    -webkit-backdrop-filter: blur(22px) saturate(155%);
+    backdrop-filter: blur(22px) saturate(155%);
+  }
+  .tool-cloud span {
+    color: #203b2b !important;
+    border: 1px solid rgba(61,99,69,.30);
+    background: linear-gradient(145deg, rgba(255,255,255,.66), rgba(238,248,236,.38));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.78), 0 7px 18px rgba(58,85,61,.12);
+    font-weight: 650;
+    text-shadow: 0 1px 0 rgba(255,255,255,.42);
+    animation:
+      mobile-chip-enter .62s cubic-bezier(.16,1,.3,1) both,
+      mobile-chip-float 6s ease-in-out infinite;
+    animation-delay:
+      calc(var(--i,0) * 42ms),
+      calc(620ms + var(--i,0) * 42ms);
+  }
+
+  /* Social destinations are real anchors, not tabs that try to open a popup. */
+  .social-glass-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+  }
+  .social-glass-link {
+    flex: 1 1 125px;
+    min-width: 0;
+    min-height: 48px;
+    padding-inline: 14px !important;
+    border: 1px solid rgba(220,255,230,.20);
+    background: rgba(235,255,241,.10);
+    color: #eef7ef;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 10px 26px rgba(0,0,0,.16);
+    -webkit-backdrop-filter: blur(20px) saturate(155%);
+    backdrop-filter: blur(20px) saturate(155%);
+  }
+  .social-glass-link:active {
+    transform: scale(.97);
+    background: rgba(201,243,106,.18);
+  }
+  .social-glass-link svg { flex: 0 0 auto; }
+
+  /* The dock is always present, with a brighter active glass well and a moving rim glint. */
+  .mobile-dock {
+    min-height: 66px;
+    padding: 7px;
+    border: 1px solid rgba(226,255,235,.26);
+    border-radius: 25px;
+    background: rgba(19,29,25,.48);
+    box-shadow: 0 18px 46px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.22);
+    -webkit-backdrop-filter: blur(30px) saturate(190%);
+    backdrop-filter: blur(30px) saturate(190%);
+    animation: dock-arrive .75s cubic-bezier(.16,1,.3,1) both;
+  }
+  .mobile-dock > a {
+    position: relative;
+    min-height: 50px;
+    border-radius: 18px;
+    color: rgba(240,248,241,.86);
+    font-size: 11px;
+    font-weight: 650;
+    transition: background .28s, color .28s, transform .28s cubic-bezier(.2,.8,.2,1);
+  }
+  .mobile-dock > a span { color: rgba(220,238,223,.62); }
+  .mobile-dock > a[aria-current="location"] {
+    color: #172318;
+    background: linear-gradient(145deg, rgba(213,255,132,.98), rgba(174,226,83,.88));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.72), 0 5px 18px rgba(176,226,87,.26);
+  }
+  .mobile-dock > a[aria-current="location"] span { color: #40562c; }
+  .mobile-dock > a[aria-current="location"]:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,.46) 48%, transparent 72%);
+    transform: translateX(-130%);
+    animation: dock-glint 3.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* Mobile gets purposeful entrance motion; reduced-motion preferences are respected below. */
+  .reveal.is-visible > * {
+    animation: mobile-reveal-in .72s cubic-bezier(.16,1,.3,1) both;
+    animation-delay: calc(var(--reveal-index,0) * 54ms);
+  }
+  .toolkit-stack > [data-glass-host] {
+    border-radius: 999px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.62), 0 10px 28px rgba(60,88,60,.10);
+  }
+  .toolkit-stack > [data-glass-host] [role="radio"] {
+    color: #3e5945;
+    font-weight: 650;
+  }
+  .toolkit-stack > [data-glass-host] [role="radio"][aria-checked="true"] {
+    color: #152619;
+  }
+  .mobile-menu-trigger {
+    border: 1px solid rgba(226,255,235,.26) !important;
+    background: rgba(235,255,241,.12) !important;
+    color: #f2f8f2 !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 8px 22px rgba(0,0,0,.18);
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+    backdrop-filter: blur(24px) saturate(170%);
+    transition: transform .24s cubic-bezier(.2,.8,.2,1), background .24s;
+  }
+  .mobile-menu-trigger:active { transform: scale(.92); background: rgba(201,243,106,.22) !important; }
+}
+
+@keyframes mobile-reveal-in {
+  from { opacity: 0; transform: translateY(22px) scale(.985); filter: blur(5px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes mobile-chip-enter {
+  from { opacity: 0; transform: translateY(16px) scale(.88); filter: blur(7px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes mobile-chip-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -3px; }
+}
+@keyframes dock-arrive {
+  from { opacity: 0; transform: translateY(28px) scale(.96); filter: blur(8px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes dock-glint {
+  0%, 62%, 100% { transform: translateX(-130%); opacity: 0; }
+  72% { opacity: .9; }
+  90% { transform: translateX(130%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @media (max-width: 760px) {
+    .reveal.is-visible > *,
+    .tool-cloud span,
+    .mobile-dock,
+    .mobile-dock > a[aria-current="location"]:after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
