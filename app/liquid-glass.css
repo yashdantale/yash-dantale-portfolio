@@ -71,3 +71,26 @@
 @media (prefers-reduced-motion: reduce) {
   .liquid-surface, .liquid-control { animation: none !important; transition: none !important; }
 }
+
+.project-search {
+  display: block;
+  width: min(100%, 430px);
+  margin: 0 0 18px auto;
+}
+.social-glass-group {
+  border-radius: 999px;
+}
+.social-glass-group a {
+  min-height: 40px;
+  padding: 0 10px;
+  color: #9ba79e;
+  font: 8px var(--mono);
+  letter-spacing: .08em;
+  text-decoration: none;
+}
+.social-glass-group a:hover { color: var(--lime); }
+@media (max-width: 760px) {
+  .project-search { width: 100%; margin-left: 0; }
+  .social-glass-group { width: 100%; justify-content: space-around; }
+  .social-glass-group a { min-height: 42px; padding: 0 6px; }
+}
