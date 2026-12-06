@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowDownRight, ArrowUpRight, ArrowRight, Mail, Menu, X, Database, Layers3, Workflow, Sparkles, Search } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, ArrowRight, Mail, Menu, Database, Layers3, Workflow, Sparkles, Search } from "lucide-react";
 import { GlassButton, GlassCard, GlassInput, GlassLayer, GlassTabs } from "@/components/liquid-glass";
 import { GlassMenu, GlassMenuContent, GlassMenuItem, GlassMenuTrigger } from "@/components/liquid-glass/glass-menu";
 import { gatherPage } from "@/components/liquid-glass/glass-gather";
