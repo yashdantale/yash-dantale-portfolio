@@ -231,8 +231,8 @@ html, body { max-width: 100%; overflow-x: clip; }
 .touch-page-ripple {
   position: fixed;
   z-index: 2147482998;
-  width: 208px;
-  height: 208px;
+  width: 176px;
+  height: 176px;
   border: 1px solid rgba(201, 243, 106, .42);
   border-radius: 50%;
   pointer-events: none;
@@ -314,4 +314,21 @@ html, body { max-width: 100%; overflow-x: clip; }
   .resume-action { min-height: 44px; height: 44px; padding-inline: 14px; }
   .wordmark { min-height: 44px; min-width: 44px; justify-content: center; }
   .toolkit-stack.reveal:not(.is-visible) .tool-cloud span { animation-play-state: paused; }
+}
+
+/* Touch feedback stays small and compositor-only; the full WebGL page gather is
+   reserved for fine pointers where its cost and precision make sense. */
+@media (max-width: 760px) and (hover: none) {
+  .touch-page-ripple {
+    width: 156px;
+    height: 156px;
+    box-shadow: inset 0 0 18px rgba(201,243,106,.055), 0 0 18px rgba(155,217,190,.045);
+  }
+  .featured-list > .reveal:nth-child(2) { transition-delay: .06s; }
+  .featured-list > .reveal:nth-child(3) { transition-delay: .12s; }
+  .build-grid > .reveal:nth-child(even) { transition-delay: .07s; }
+  .analytics-grid > .reveal:nth-child(2) { transition-delay: .08s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .touch-page-ripple { animation: none !important; }
 }
