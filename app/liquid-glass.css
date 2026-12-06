@@ -464,7 +464,7 @@ html, body { max-width: 100%; overflow-x: clip; }
   .featured-card[data-glass-host] > :not(canvas),
   .build-card[data-glass-host] > :not(canvas),
   .flow-panel[data-glass-host] > :not(canvas),
-  .analytics-card[data-glass-host] > :not(canvas) {
+  .analytics-card[data-glass-host] > :not(canvas):not([aria-hidden="true"]) {
     position: relative;
     z-index: 1;
   }
