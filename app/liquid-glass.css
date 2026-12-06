@@ -225,3 +225,86 @@ html, body { max-width: 100%; overflow-x: clip; }
   .status-static { display: none; }
   .resume-action { min-height: 32px; height: 32px; }
 }
+
+
+/* V15.1 — touch-first motion and layout safeguards. */
+.touch-page-ripple {
+  position: fixed;
+  z-index: 2147482998;
+  width: 208px;
+  height: 208px;
+  border: 1px solid rgba(201, 243, 106, .42);
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(201,243,106,.10) 0%, rgba(155,217,190,.045) 38%, transparent 72%);
+  box-shadow: inset 0 0 24px rgba(201,243,106,.07), 0 0 26px rgba(155,217,190,.07);
+  will-change: transform, opacity;
+}
+@keyframes chip-enter {
+  from { opacity: 0; transform: translateY(8px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 760px) {
+  /* The five toolkit filters remain reachable without shrinking their labels. */
+  .toolkit-stack > [data-glass-host] {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    touch-action: pan-x;
+  }
+  .toolkit-stack > [data-glass-host]::-webkit-scrollbar { display: none; }
+  .toolkit-stack > [data-glass-host] > [role="radio"],
+  .toolkit-stack > [data-glass-host] > button {
+    flex: 0 0 auto;
+    min-height: 44px;
+  }
+  .social-tabs { min-height: 52px; }
+  .social-tabs [role="radio"],
+  .social-tabs button {
+    min-height: 44px;
+  }
+  .hero-actions .liquid-control,
+  .contact-bottom .liquid-control {
+    min-height: 48px;
+  }
+  .text-link,
+  .build-links a,
+  .social-tabs-wrap a {
+    min-height: 44px;
+  }
+  .reveal { transition-duration: .55s; }
+  /* Keep motion, but avoid continuously animating large blurred layers on phones. */
+  .caustic:before {
+    animation: none;
+    filter: blur(15px);
+  }
+  .artwork:before { animation: none; }
+  .hero-sphere { animation-duration: 14s; }
+  .tool-cloud span {
+    animation: chip-enter .38s cubic-bezier(.2,.8,.2,1) both;
+    animation-delay: calc(var(--i,0) * 34ms);
+  }
+  .flow-observe i { animation-duration: 3.2s; }
+  .contact-glow { animation: none; }
+  .featured-card,
+  .build-card,
+  .role-row,
+  .flow-node {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+@media (max-width: 390px) {
+  .toolkit-stack > [data-glass-host] { gap: 2px; padding: 4px; }
+  .toolkit-stack > [data-glass-host] > [role="radio"],
+  .toolkit-stack > [data-glass-host] > button { padding-inline: 10px; }
+  .social-tabs button,
+  .social-tabs [role="radio"] { padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .touch-page-ripple { display: none !important; }
+  .tool-cloud span { animation: none !important; }
+}
