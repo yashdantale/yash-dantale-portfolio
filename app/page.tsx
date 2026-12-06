@@ -86,20 +86,7 @@ export default function Home() {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); } }), { threshold: .1, rootMargin: "0px 0px -4% 0px" });
     document.querySelectorAll(".reveal").forEach((el, i) => { (el as HTMLElement).style.setProperty("--reveal-index", String(i % 5)); observer.observe(el); });
     // Keep both the desktop navigation and the phone dock in sync with the section in view.
-    const sectionObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const current = `#${entry.target.id}`;
-        document.querySelectorAll<HTMLAnchorElement>(".nav-links a, .mobile-dock a").forEach(link => {
-          if (link.hash === current) link.setAttribute("aria-current", "location");
-          else link.removeAttribute("aria-current");
-        });
-      });
-    }, { rootMargin: `-${Math.round(window.innerHeight * 0.32)}px 0px -${Math.round(window.innerHeight * 0.32)}px 0px`, threshold: 0 });
-    ["approach", "experience", "work", "contact"].forEach(id => {
-      const section = document.getElementById(id);
-      if (section) sectionObserver.observe(section);
-    });
+    const navigationSections = ["approach", "experience", "work", "contact"];
     let ticking = false;
     const updateScroll = () => {
       if (ticking) return;
@@ -108,13 +95,24 @@ export default function Home() {
         const max = document.documentElement.scrollHeight - window.innerHeight;
         document.documentElement.style.setProperty("--scroll-progress", `${max > 0 ? (window.scrollY / max) * 100 : 0}%`);
         document.body.classList.toggle("has-scrolled", window.scrollY > 140);
+        const marker = window.innerHeight * 0.42;
+        let active = "";
+        navigationSections.forEach(id => {
+          const section = document.getElementById(id);
+          if (section && section.getBoundingClientRect().top <= marker) active = id;
+        });
+        if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8) active = "contact";
+        document.querySelectorAll<HTMLAnchorElement>(".nav-links a, .mobile-dock a").forEach(link => {
+          if (active && link.hash === `#${active}`) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
         ticking = false;
       });
     };
     // Scroll state also drives the mobile dock, so keep this listener even when motion is reduced.
     window.addEventListener("scroll", updateScroll, { passive: true });
     updateScroll();
-    return () => { observer.disconnect(); sectionObserver.disconnect(); window.removeEventListener("scroll", updateScroll); document.removeEventListener("click", onPageAction); mobileQuery.removeEventListener("change", syncMobile); };
+    return () => { observer.disconnect(); window.removeEventListener("scroll", updateScroll); document.removeEventListener("click", onPageAction); mobileQuery.removeEventListener("change", syncMobile); };
   }, []);
   return <main>
     <div className="scroll-progress" aria-hidden="true"><i/></div><div className="grain" aria-hidden="true"/><header data-glass-host="" className="topbar liquid-surface liquid-nav"><GlassLayer material="tinted" tint={0.12} blur={12} swell={false} /><a className="wordmark" href="#top" aria-label="Yash Dantale home"><span>YD</span><i/></a><nav id="primary-navigation" className="nav-links" aria-label="Main navigation"><a href="#approach">Approach</a><a href="#experience">Experience</a><a href="#work">Selected work</a><a href="#contact">Contact</a></nav><div className="nav-right"><span className="status-static"><i aria-hidden="true"/> AVAILABLE FOR THE RIGHT CONVERSATION</span><GlassButton asChild material="tinted" size="sm" pull={false} icon={<ArrowDownRight size={14}/>} className="resume-action"><a href="/resume.pdf" download="Yash-Dantale-Resume.pdf" aria-label="Download resume">Resume</a></GlassButton></div><div className="mobile-glass-menu"><GlassMenu open={menuOpen} onOpenChange={setMenuOpen}>
