@@ -739,19 +739,6 @@ html, body { max-width: 100%; overflow-x: clip; }
   90% { transform: translateX(130%); opacity: 0; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  @media (max-width: 760px) {
-    .reveal.is-visible > *,
-    .tool-cloud span,
-    .mobile-dock,
-    .mobile-dock > a[aria-current="location"]:after {
-      animation: none !important;
-      transition: none !important;
-    }
-  }
-}
-
-
 /* Final mobile overrides: animation and contrast must win over the earlier safety defaults. */
 @media (max-width: 760px) {
   .tool-cloud span {
