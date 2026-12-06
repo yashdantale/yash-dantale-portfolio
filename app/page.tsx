@@ -33,12 +33,13 @@ function Reveal({ children, className = "", id }: { children: React.ReactNode; c
 export default function Home() {
   const [menu, setMenu] = useState(false);
   const [toolGroup, setToolGroup] = useState<keyof typeof techGroups>("all");
-  const [socialTab, setSocialTab] = useState<"email" | "linkedin" | "github">("email");
+  const [socialTab, setSocialTab] = useState<"email" | "linkedin" | "github" | null>(null);
   const openSocial = (value: "email" | "linkedin" | "github") => {
     setSocialTab(value);
     if (value === "email") window.location.href = "mailto:yashdantale@gmail.com";
     if (value === "linkedin") window.open("https://www.linkedin.com/in/yashdantale", "_blank", "noopener,noreferrer");
     if (value === "github") window.open("https://github.com/yashdantale", "_blank", "noopener,noreferrer");
+    window.setTimeout(() => setSocialTab(null), 850);
   };
   const downloadResume = async () => {
     const response = await fetch("/resume.pdf");
