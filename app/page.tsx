@@ -45,21 +45,43 @@ export default function Home() {
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") setMenu(false); };
+    const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
     const onPageAction = (event: MouseEvent) => {
       if (reduceMotion || event.defaultPrevented || event.button !== 0) return;
       const target = event.target instanceof Element
         ? event.target.closest<HTMLElement>('button, a, [role="button"], [role="tab"], input[type="submit"], input[type="button"]')
         : null;
       if (!target || target.hasAttribute("disabled") || target.getAttribute("aria-disabled") === "true") return;
-      // Wait for hash navigation and React's click update, then gather from the control's
-      // final on-screen position so the browser's own scroll does not cancel the effect.
+      const link = target.closest<HTMLAnchorElement>("a");
+      if (link && (link.target === "_blank" || link.hasAttribute("download") || /^(mailto:|tel:)/i.test(link.href))) return;
+      // Wait for hash navigation and React's click update so the effect starts at the
+      // control's final position after the browser has handled the tap.
       window.requestAnimationFrame(() => {
         if (!target.isConnected) return;
         const bounds = target.getBoundingClientRect();
-        gatherPage(
-          { x: bounds.left + bounds.width / 2, y: bounds.top + bounds.height / 2 },
-          { span: 340, haze: 8, keep: target },
-        );
+        const point = { x: bounds.left + bounds.width / 2, y: bounds.top + bounds.height / 2 };
+        if (coarsePointer) {
+          // A small compositor-only ring gives touch devices feedback without taking a
+          // full DOM/WebGL snapshot for every tap.
+          const ripple = document.createElement("span");
+          ripple.className = "touch-page-ripple";
+          ripple.setAttribute("aria-hidden", "true");
+          ripple.style.left = `${point.x}px`;
+          ripple.style.top = `${point.y}px`;
+          document.body.appendChild(ripple);
+          const animation = ripple.animate(
+            [
+              { opacity: 0, transform: "translate(-50%, -50%) scale(.28)" },
+              { opacity: 0.52, offset: 0.18, transform: "translate(-50%, -50%) scale(.62)" },
+              { opacity: 0, transform: "translate(-50%, -50%) scale(1)" },
+            ],
+            { duration: 520, easing: "cubic-bezier(.2,.8,.2,1)" },
+          );
+          animation.onfinish = () => ripple.remove();
+          animation.oncancel = () => ripple.remove();
+          return;
+        }
+        gatherPage(point, { span: 340, haze: 8, keep: target });
       });
     };
     document.addEventListener("keydown", onKeyDown);
@@ -81,7 +103,7 @@ export default function Home() {
     updateScroll();
     return () => { observer.disconnect(); window.removeEventListener("scroll", updateScroll); document.removeEventListener("keydown", onKeyDown); document.removeEventListener("click", onPageAction); };
   }, []);
-  return <main id="top">
+  return <main>
     <div className="scroll-progress" aria-hidden="true"><i/></div><div className="grain" aria-hidden="true"/><header data-glass-host="" className="topbar liquid-surface liquid-nav"><GlassLayer material="tinted" tint={0.12} blur={12} swell={false} /><a className="wordmark" href="#top" aria-label="Yash Dantale home"><span>YD</span><i/></a><nav id="primary-navigation" className={menu ? "nav-links nav-open" : "nav-links"} aria-label="Main navigation"><a onClick={() => setMenu(false)} href="#approach">Approach</a><a onClick={() => setMenu(false)} href="#experience">Experience</a><a onClick={() => setMenu(false)} href="#work">Selected work</a><a onClick={() => setMenu(false)} href="#contact">Contact</a></nav><div className="nav-right"><span className="status-static"><i aria-hidden="true"/> AVAILABLE FOR THE RIGHT CONVERSATION</span><GlassButton asChild material="tinted" size="sm" pull={false} icon={<ArrowDownRight size={14}/>} className="resume-action"><a href="/resume.pdf" download="Yash-Dantale-Resume.pdf" aria-label="Download resume">Resume</a></GlassButton></div><button className="menu-toggle" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-controls="primary-navigation" aria-label={menu ? "Close menu" : "Open menu"}>{menu ? <X/> : <Menu/>}</button></header>
     <section className="hero" id="top"><div className="hero-left"><div className="eyebrow"><span className="eyebrow-line"/> DATA ENGINEER · PUNE, INDIA</div><div className="hero-name-lockup"><span className="name-kicker">ENGINEER / BUILDER</span><span className="hero-name">YASH <b>DANTALE</b></span><span className="name-rule" aria-hidden="true"/></div><h1>Building the<br/><em>flow</em> behind<br/>trusted data<span className="period">.</span></h1><p className="hero-intro">I’m Yash Dantale — a data engineer working across cloud infrastructure, lakehouse platforms and data quality. I turn complex data systems into something dependable.</p><div className="hero-actions"><GlassButton asChild material="tinted" size="md" className="button button-bright liquid-control" pull={false}><a href="#work">Explore my work <ArrowDownRight size={16}/></a></GlassButton><a className="text-link" href="mailto:yashdantale@gmail.com">Let’s talk <ArrowUpRight size={15}/></a></div><div className="hero-meta"><span>01 / ENGINEERING</span><span>02 / SYSTEMS THINKING</span><span>03 / TRUSTED DATA</span></div></div><div className="hero-art-wrap"><GlassCard material="clear" tint={0.3} blur={2} live className="hero-art caustic liquid-surface liquid-hero-surface"><div className="art-label label-top"><span>FIG. 001</span><span>DATA SYSTEMS</span></div><div className="hero-sphere"><div className="sphere-inner"/><div className="sphere-ring ring-one"/><div className="sphere-ring ring-two"/><div className="sphere-ring ring-three"/><div className="sphere-glint"/></div><div className="art-coordinate coord-one">18°31' N<br/>73°51' E</div><div className="art-coordinate coord-two">FLOW STATE<br/><b>ACTIVE</b></div><div className="art-label label-bottom"><span>STRUCTURE / SIGNAL</span><span>2026</span></div></GlassCard><div className="art-note"><span className="note-dot"/> Designed for scale. Built for trust.</div></div><a className="scroll-cue" href="#approach"><span>SCROLL TO EXPLORE</span><i/></a></section>
     <section className="manifesto section-pad" id="approach"><div className="section-index"><span>01</span><span>THE APPROACH</span></div><div className="manifesto-content"><Reveal><p className="overline">BEYOND THE PIPELINE</p><h2>Good data engineering is invisible.<br/><span>Its impact isn’t.</span></h2></Reveal><div className="manifesto-bottom"><p>I care about the layer beneath the interface: the infrastructure that stays reproducible, the pipelines that stay performant, and the quality checks that make people trust what they see.</p><div className="principles"><div><span>01</span><b>Build with intent</b><p>Infrastructure and workflows designed to be understandable, repeatable and maintainable.</p></div><div><span>02</span><b>Make quality structural</b><p>Validation, lineage and governance belong in the flow—not as an afterthought.</p></div><div><span>03</span><b>Optimize the real bottleneck</b><p>Balance performance, scale and cost with outcomes that can be measured.</p></div></div></div></div></section>
