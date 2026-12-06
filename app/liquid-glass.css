@@ -198,27 +198,30 @@ html, body { max-width: 100%; overflow-x: clip; }
 }
 /* The site's global button rule sets a 48px minimum and large padding. Undo that
    for this compact library control so the ActionButton's measured label has room. */
-button.resume-action {
+.resume-action {
   box-sizing: border-box;
   min-height: 32px;
   height: 32px;
-  padding-top: 0;
-  padding-bottom: 0;
-  padding-left: 16px;
-  gap: 0;
+  padding: 0 14px 0 16px;
+  gap: 7px;
   font-size: 13px;
   line-height: 1;
   white-space: nowrap;
-  overflow: visible;
+  text-decoration: none;
   transform: none;
 }
-button.resume-action:hover {
+.resume-action:hover {
   transform: translateY(-1px);
 }
-button.resume-action:active {
+.resume-action:active {
   transform: translateY(0) scale(.975);
+}
+.resume-action svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
 }
 @media (max-width: 760px) {
   .status-static { display: none; }
-  button.resume-action { min-height: 32px; height: 32px; }
+  .resume-action { min-height: 32px; height: 32px; }
 }
