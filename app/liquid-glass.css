@@ -130,3 +130,47 @@ html, body { max-width: 100%; overflow-x: clip; }
   box-shadow: 0 10px 28px rgba(0, 0, 0, .2), 0 0 24px rgba(201, 243, 106, .16), inset 0 1px 0 rgba(255, 255, 255, .52);
 }
 .resume-action[data-state="pending"] { cursor: progress; }
+
+/* A compact segmented glass dock for the final social destinations. */
+.social-tabs-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  margin-top: 20px;
+  padding: 22px 0 4px;
+  border-bottom: 1px solid var(--line);
+}
+.social-tabs-label {
+  margin: 0;
+  color: #758278;
+  font: 8px var(--mono);
+  letter-spacing: .14em;
+}
+.social-tabs {
+  gap: 5px !important;
+  padding: 5px !important;
+  border: 1px solid rgba(224,255,232,.15);
+  border-radius: 999px !important;
+  background: rgba(225,245,232,.045) !important;
+  box-shadow: 0 12px 34px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.08);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+}
+.social-tabs button {
+  min-width: 116px;
+  color: #a7b2a9 !important;
+}
+.social-tabs button[data-state="on"],
+.social-tabs button[aria-checked="true"] {
+  color: #142016 !important;
+}
+.social-tabs button:focus-visible {
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .social-tabs-wrap { align-items: stretch; }
+  .social-tabs { display: flex; width: 100%; }
+  .social-tabs button { flex: 1 1 0; min-width: 0; padding-inline: 10px; }
+}
