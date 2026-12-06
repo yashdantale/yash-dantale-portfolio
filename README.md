@@ -40,3 +40,11 @@ See `V12_UPGRADE_NOTES.md` for the latest end-to-end case-study, certification, 
 - Footer signature: “Engineering the flow · © 2026 Yash Dantale”.
 - Local anchor/ID checks, CSS brace checks and ZIP integrity were verified.
 - Full Next.js runtime build could not be completed in this environment because dependency installation timed out.
+
+
+## V15 — Immersive Liquid Glass
+- Added a dedicated CSS-native Liquid Glass layer with layered translucency, backdrop blur, lime/mint caustic highlights, edge reflections and depth shadows.
+- Applied glass surfaces to navigation, hero artwork, architecture panel, analytics, experience rows, project cards and contact panel.
+- Added tactile glass controls and responsive blur fallbacks without introducing a new runtime dependency.
+- Respects reduced-motion preferences and includes a fallback for browsers without backdrop-filter support.
+- Developed on `feature/liquid-glass-v15`; `main` remains unchanged.
