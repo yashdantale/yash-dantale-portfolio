@@ -51,13 +51,16 @@ export default function Home() {
         ? event.target.closest<HTMLElement>('button, a, [role="button"], [role="tab"], input[type="submit"], input[type="button"]')
         : null;
       if (!target || target.hasAttribute("disabled") || target.getAttribute("aria-disabled") === "true") return;
-      const end = gatherPage({ x: event.clientX, y: event.clientY }, {
-        span: 340,
-        haze: 8,
-        keep: target,
+      // Wait for hash navigation and React's click update, then gather from the control's
+      // final on-screen position so the browser's own scroll does not cancel the effect.
+      window.requestAnimationFrame(() => {
+        if (!target.isConnected) return;
+        const bounds = target.getBoundingClientRect();
+        gatherPage(
+          { x: bounds.left + bounds.width / 2, y: bounds.top + bounds.height / 2 },
+          { span: 340, haze: 8, keep: target },
+        );
       });
-      // A new click takes over the previous page ripple inside the Liquid Glass engine.
-      void end;
     };
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("click", onPageAction);
