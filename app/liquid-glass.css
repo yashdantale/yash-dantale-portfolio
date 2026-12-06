@@ -792,3 +792,75 @@ html, body { max-width: 100%; overflow-x: clip; }
     transition: none !important;
   }
 }
+
+
+/* Controlled mobile disclosure menu: native button + real GlassButton / GlassCard surfaces. */
+@media (max-width: 760px) {
+  .mobile-glass-menu { position: relative; }
+  .mobile-menu-trigger {
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0 !important;
+    border-radius: 50% !important;
+  }
+  .mobile-menu-surface {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 180;
+    display: block;
+    width: min(290px, calc(100vw - 28px));
+    padding: 8px;
+    border: 1px solid rgba(226,255,235,.25);
+    border-radius: 26px;
+    background: rgba(18,28,23,.88);
+    color: #f0f7f0;
+    box-shadow: 0 24px 60px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.20);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    backdrop-filter: blur(30px) saturate(180%);
+    animation: mobile-menu-panel-in .32s cubic-bezier(.16,1,.3,1) both;
+  }
+  .mobile-menu-surface[data-glass-ready] {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+  .mobile-menu-surface nav {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 4px;
+  }
+  .mobile-menu-surface nav a {
+    display: grid;
+    grid-template-columns: 30px 1fr 18px;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 14px;
+    border-radius: 17px;
+    color: #edf6ee;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background .22s, transform .22s, color .22s;
+  }
+  .mobile-menu-surface nav a span {
+    color: #b7d38e;
+    font: 10px var(--mono);
+  }
+  .mobile-menu-surface nav a svg { opacity: .55; }
+  .mobile-menu-surface nav a:active {
+    transform: scale(.98);
+    background: rgba(201,243,106,.18);
+    color: #d9f59b;
+  }
+}
+@keyframes mobile-menu-panel-in {
+  from { opacity: 0; transform: translateY(-8px) scale(.97); filter: blur(7px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 760px) {
+  .mobile-menu-surface { animation: none !important; }
+}
