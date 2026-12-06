@@ -750,3 +750,45 @@ html, body { max-width: 100%; overflow-x: clip; }
     }
   }
 }
+
+
+/* Final mobile overrides: animation and contrast must win over the earlier safety defaults. */
+@media (max-width: 760px) {
+  .tool-cloud span {
+    animation:
+      mobile-chip-enter .62s cubic-bezier(.16,1,.3,1) both,
+      mobile-chip-float 6s ease-in-out infinite !important;
+    animation-delay:
+      calc(var(--i,0) * 42ms),
+      calc(620ms + var(--i,0) * 42ms) !important;
+  }
+  .mobile-dock {
+    animation: dock-arrive .75s cubic-bezier(.16,1,.3,1) both;
+  }
+  .mobile-dock > a:active,
+  .mobile-glass-surface:active {
+    transform: scale(.985);
+    border-color: rgba(201,243,106,.52);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 16px 38px rgba(0,0,0,.22), 0 0 24px rgba(201,243,106,.10);
+  }
+  .role-row.mobile-glass-surface,
+  .featured-card.mobile-glass-surface,
+  .build-card.mobile-glass-surface,
+  .analytics-card.mobile-glass-surface,
+  .flow-panel.mobile-glass-surface {
+    color: #eef6ef;
+  }
+}
+@keyframes dock-arrive {
+  from { opacity: 0; filter: blur(8px); }
+  to { opacity: 1; filter: blur(0); }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 760px) {
+  .reveal.is-visible > *,
+  .tool-cloud span,
+  .mobile-dock,
+  .mobile-dock > a[aria-current="location"]:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
