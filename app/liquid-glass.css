@@ -884,3 +884,24 @@ html, body { max-width: 100%; overflow-x: clip; }
     z-index: 1;
   }
 }
+
+@media (max-width: 760px) {
+  /* Give fixed glass controls something colourful to refract even over the dark footer. */
+  body::after {
+    content: "";
+    position: fixed;
+    z-index: 80;
+    left: -12vw;
+    right: -12vw;
+    bottom: -70px;
+    height: 230px;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 18% 62%, rgba(153,218,125,.30), transparent 48%),
+      radial-gradient(ellipse at 52% 80%, rgba(100,174,147,.24), transparent 52%),
+      radial-gradient(ellipse at 88% 50%, rgba(130,177,203,.22), transparent 46%);
+    filter: blur(28px);
+    opacity: .9;
+  }
+  .mobile-dock { z-index: 120; }
+}
