@@ -332,3 +332,42 @@ html, body { max-width: 100%; overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .touch-page-ripple { animation: none !important; }
 }
+
+
+/* V15.4 — keep toolkit labels visible on touch devices and give the replacement
+   controlled search field a clean, stable mobile layout. */
+@media (max-width: 760px) {
+  .toolkit-stack.reveal:not(.is-visible) .tool-cloud span {
+    animation: none !important;
+    animation-play-state: running !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .project-search {
+    width: 100%;
+    max-width: none;
+    margin: 0 0 18px;
+  }
+  .project-search [data-glass-host] {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .project-search input {
+    min-width: 0;
+    width: 100%;
+    font-size: 16px !important;
+    line-height: 1.4;
+    color: #18211b;
+    caret-color: #18211b;
+  }
+  .project-search input::placeholder {
+    color: #657168;
+    opacity: 1;
+  }
+  .search-empty {
+    padding: 20px 0;
+    color: #9ba79e;
+    font-size: 14px;
+  }
+}
