@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, ArrowRight, Mail, Menu, Database, Layers3, Workflow, Sparkles, Search } from "lucide-react";
 import { GlassButton, GlassCard, GlassInput, GlassLayer, GlassTabs } from "@/components/liquid-glass";
-import { GlassMenu, GlassMenuContent, GlassMenuItem, GlassMenuTrigger } from "@/components/liquid-glass/glass-menu";
 import { gatherPage } from "@/components/liquid-glass/glass-gather";
 
 const roles = [
@@ -37,6 +36,23 @@ export default function Home() {
   const [projectQuery, setProjectQuery] = useState("");
   const [isMobile, setIsMobile] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnOutside = (event: PointerEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) setMenuOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("pointerdown", closeOnOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [menuOpen]);
+
   useEffect(() => {
     const mobileQuery = window.matchMedia("(max-width: 760px)");
     const syncMobile = () => setIsMobile(mobileQuery.matches);
@@ -115,15 +131,21 @@ export default function Home() {
     return () => { observer.disconnect(); window.removeEventListener("scroll", updateScroll); document.removeEventListener("click", onPageAction); mobileQuery.removeEventListener("change", syncMobile); };
   }, []);
   return <main>
-    <div className="scroll-progress" aria-hidden="true"><i/></div><div className="grain" aria-hidden="true"/><header data-glass-host="" className="topbar liquid-surface liquid-nav"><GlassLayer material="tinted" tint={0.12} blur={12} swell={false} /><a className="wordmark" href="#top" aria-label="Yash Dantale home"><span>YD</span><i/></a><nav id="primary-navigation" className="nav-links" aria-label="Main navigation"><a href="#approach">Approach</a><a href="#experience">Experience</a><a href="#work">Selected work</a><a href="#contact">Contact</a></nav><div className="nav-right"><span className="status-static"><i aria-hidden="true"/> AVAILABLE FOR THE RIGHT CONVERSATION</span><GlassButton asChild material="tinted" size="sm" pull={false} icon={<ArrowDownRight size={14}/>} className="resume-action"><a href="/resume.pdf" download="Yash-Dantale-Resume.pdf" aria-label="Download resume">Resume</a></GlassButton></div><div className="mobile-glass-menu"><GlassMenu open={menuOpen} onOpenChange={setMenuOpen}>
-      <GlassMenuTrigger aria-label="Open navigation" className="mobile-menu-trigger !h-11 !w-11 !px-0 !border-white/20 !bg-white/10 !text-white"><Menu size={19}/></GlassMenuTrigger>
-      <GlassMenuContent align="end" className="mobile-menu-surface !min-w-[250px] !border-white/15 !bg-[#111916]/90 !text-white shadow-2xl">
-        <GlassMenuItem onSelect={() => { setMenuOpen(false); document.getElementById("approach")?.scrollIntoView({ behavior: "smooth" }); }}>01 · Approach</GlassMenuItem>
-        <GlassMenuItem onSelect={() => { setMenuOpen(false); document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" }); }}>02 · Experience</GlassMenuItem>
-        <GlassMenuItem onSelect={() => { setMenuOpen(false); document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }); }}>03 · Selected work</GlassMenuItem>
-        <GlassMenuItem onSelect={() => { setMenuOpen(false); document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }); }}>04 · Contact</GlassMenuItem>
-      </GlassMenuContent>
-    </GlassMenu></div></header>
+    <div className="scroll-progress" aria-hidden="true"><i/></div><div className="grain" aria-hidden="true"/><header data-glass-host="" className="topbar liquid-surface liquid-nav"><GlassLayer material="tinted" tint={0.12} blur={12} swell={false} /><a className="wordmark" href="#top" aria-label="Yash Dantale home"><span>YD</span><i/></a><nav id="primary-navigation" className="nav-links" aria-label="Main navigation"><a href="#approach">Approach</a><a href="#experience">Experience</a><a href="#work">Selected work</a><a href="#contact">Contact</a></nav><div className="nav-right"><span className="status-static"><i aria-hidden="true"/> AVAILABLE FOR THE RIGHT CONVERSATION</span><GlassButton asChild material="tinted" size="sm" pull={false} icon={<ArrowDownRight size={14}/>} className="resume-action"><a href="/resume.pdf" download="Yash-Dantale-Resume.pdf" aria-label="Download resume">Resume</a></GlassButton></div><div className="mobile-glass-menu" ref={menuRef}>
+      <GlassButton asChild material="tinted" size="lg" pull={false} className="mobile-menu-trigger">
+        <button type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="mobile-navigation-panel" onClick={() => setMenuOpen(value => !value)}>
+          <Menu size={19}/>
+        </button>
+      </GlassButton>
+      {menuOpen && <GlassCard id="mobile-navigation-panel" material="tinted" className="mobile-menu-surface">
+        <nav aria-label="Mobile navigation">
+          <a href="#approach" onClick={() => setMenuOpen(false)}><span>01</span> Approach <ArrowUpRight size={15}/></a>
+          <a href="#experience" onClick={() => setMenuOpen(false)}><span>02</span> Experience <ArrowUpRight size={15}/></a>
+          <a href="#work" onClick={() => setMenuOpen(false)}><span>03</span> Selected work <ArrowUpRight size={15}/></a>
+          <a href="#contact" onClick={() => setMenuOpen(false)}><span>04</span> Contact <ArrowUpRight size={15}/></a>
+        </nav>
+      </GlassCard>}
+    </div></header>
     <section className="hero" id="top"><div className="hero-left"><div className="eyebrow"><span className="eyebrow-line"/> DATA ENGINEER · PUNE, INDIA</div><div className="hero-name-lockup"><span className="name-kicker">ENGINEER / BUILDER</span><span className="hero-name">YASH <b>DANTALE</b></span><span className="name-rule" aria-hidden="true"/></div><h1>Building the<br/><em>flow</em> behind<br/>trusted data<span className="period">.</span></h1><p className="hero-intro">I’m Yash Dantale — a data engineer working across cloud infrastructure, lakehouse platforms and data quality. I turn complex data systems into something dependable.</p><div className="hero-actions"><GlassButton asChild material="tinted" size="md" className="button button-bright liquid-control" pull={false}><a href="#work">Explore my work <ArrowDownRight size={16}/></a></GlassButton><a className="text-link" href="mailto:yashdantale@gmail.com">Let’s talk <ArrowUpRight size={15}/></a></div><div className="hero-meta"><span>01 / ENGINEERING</span><span>02 / SYSTEMS THINKING</span><span>03 / TRUSTED DATA</span></div></div><div className="hero-art-wrap"><GlassCard material="clear" tint={0.3} blur={2} live className="hero-art caustic liquid-surface liquid-hero-surface"><div className="art-label label-top"><span>FIG. 001</span><span>DATA SYSTEMS</span></div><div className="hero-sphere"><div className="sphere-inner"/><div className="sphere-ring ring-one"/><div className="sphere-ring ring-two"/><div className="sphere-ring ring-three"/><div className="sphere-glint"/></div><div className="art-coordinate coord-one">18°31' N<br/>73°51' E</div><div className="art-coordinate coord-two">FLOW STATE<br/><b>ACTIVE</b></div><div className="art-label label-bottom"><span>STRUCTURE / SIGNAL</span><span>2026</span></div></GlassCard><div className="art-note"><span className="note-dot"/> Designed for scale. Built for trust.</div></div><a className="scroll-cue" href="#approach"><span>SCROLL TO EXPLORE</span><i/></a></section>
     <section className="manifesto section-pad" id="approach"><div className="section-index"><span>01</span><span>THE APPROACH</span></div><div className="manifesto-content"><Reveal><p className="overline">BEYOND THE PIPELINE</p><h2>Good data engineering is invisible.<br/><span>Its impact isn’t.</span></h2></Reveal><div className="manifesto-bottom"><p>I care about the layer beneath the interface: the infrastructure that stays reproducible, the pipelines that stay performant, and the quality checks that make people trust what they see.</p><div className="principles"><div><span>01</span><b>Build with intent</b><p>Infrastructure and workflows designed to be understandable, repeatable and maintainable.</p></div><div><span>02</span><b>Make quality structural</b><p>Validation, lineage and governance belong in the flow—not as an afterthought.</p></div><div><span>03</span><b>Optimize the real bottleneck</b><p>Balance performance, scale and cost with outcomes that can be measured.</p></div></div></div></div></section>
     <section className="metrics-band"><div className="metrics-head"><span>SELECTED IMPACT</span><span>MEASURED IN PRODUCTION</span></div><div className="metrics-grid">{metrics.map(([value,label],i)=><Reveal key={value} className="metric-cell"><strong>{value}</strong><span>{label}</span><i>0{i+1}</i></Reveal>)}</div></section>
