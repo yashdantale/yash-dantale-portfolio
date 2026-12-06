@@ -872,3 +872,15 @@ html, body { max-width: 100%; overflow-x: clip; }
   .metric-cell.mobile-glass-surface > span { color: #49614f; max-width: none; }
   .metric-cell.mobile-glass-surface > i { color: #708574; }
 }
+
+@media (max-width: 760px) {
+  .tool-cloud[data-glass-host] {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .tool-cloud[data-glass-host] > span {
+    position: relative;
+    z-index: 1;
+  }
+}
