@@ -98,7 +98,7 @@ export default function Home() {
           else link.removeAttribute("aria-current");
         });
       });
-    }, { rootMargin: "-38% 0px -52% 0px", threshold: 0 });
+    }, { rootMargin: `-${Math.round(window.innerHeight * 0.32)}px 0px -${Math.round(window.innerHeight * 0.32)}px 0px`, threshold: 0 });
     ["approach", "experience", "work", "contact"].forEach(id => {
       const section = document.getElementById(id);
       if (section) sectionObserver.observe(section);
