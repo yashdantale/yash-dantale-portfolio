@@ -4,6 +4,7 @@ export { GlassTabs, type GlassTabsProps, type GlassTabOption } from './glass-tab
 export { GlassBadge, type GlassBadgeProps } from './glass-badge'
 export { GlassSlideToConfirm, type GlassSlideToConfirmProps, type GlassSlideState, type GlassSlideSize } from './glass-slide-to-confirm'
 export { GlassCard, type GlassCardProps } from './glass-card'
+export { GlassSearch, type GlassSearchProps, type GlassSearchItem, type GlassSearchLayer } from './glass-search'
 export {
   GlassButtonGroup,
   GlassButtonGroupItem,
