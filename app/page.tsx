@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowDownRight, ArrowUpRight, ArrowRight, Mail, Menu, Database, Layers3, Workflow, Sparkles, Search } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, ArrowRight, Mail, Menu, X, Database, Layers3, Workflow, Sparkles, Search } from "lucide-react";
 import { GlassButton, GlassCard, GlassInput, GlassLayer, GlassTabs } from "@/components/liquid-glass";
 import { gatherPage } from "@/components/liquid-glass/glass-gather";
 
@@ -134,7 +134,7 @@ export default function Home() {
     <div className="scroll-progress" aria-hidden="true"><i/></div><div className="grain" aria-hidden="true"/><header data-glass-host="" className="topbar liquid-surface liquid-nav"><GlassLayer material="tinted" tint={0.12} blur={12} swell={false} /><a className="wordmark" href="#top" aria-label="Yash Dantale home"><span>YD</span><i/></a><nav id="primary-navigation" className="nav-links" aria-label="Main navigation"><a href="#approach">Approach</a><a href="#experience">Experience</a><a href="#work">Selected work</a><a href="#contact">Contact</a></nav><div className="nav-right"><span className="status-static"><i aria-hidden="true"/> AVAILABLE FOR THE RIGHT CONVERSATION</span><GlassButton asChild material="tinted" size="sm" pull={false} icon={<ArrowDownRight size={14}/>} className="resume-action"><a href="/resume.pdf" download="Yash-Dantale-Resume.pdf" aria-label="Download resume">Resume</a></GlassButton></div><div className="mobile-glass-menu" ref={menuRef}>
       <GlassButton asChild material="tinted" size="lg" pull={false} className="mobile-menu-trigger">
         <button type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="mobile-navigation-panel" onClick={() => setMenuOpen(value => !value)}>
-          <Menu size={19}/>
+          {menuOpen ? <X size={19}/> : <Menu size={19}/>}
         </button>
       </GlassButton>
       {menuOpen && <GlassCard id="mobile-navigation-panel" material="tinted" className="mobile-menu-surface">
