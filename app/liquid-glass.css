@@ -534,3 +534,15 @@ html, body { max-width: 100%; overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .mobile-dock { transition: none !important; }
 }
+
+/* Desktop keeps the already-approved presentation; the extra card optics are mobile-only. */
+@media (min-width: 761px) {
+  .reveal[data-glass-host] > canvas { display: none !important; }
+}
+@media (max-width: 760px) {
+  .reveal[data-glass-host] > canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
