@@ -905,3 +905,270 @@ html, body { max-width: 100%; overflow-x: clip; }
   }
   .mobile-dock { z-index: 120; }
 }
+
+
+/* V15.7 — mobile interaction and visual-system correction. */
+@media (max-width: 760px) {
+  .topbar {
+    position: sticky;
+    z-index: 150;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow: visible;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  }
+  .topbar > .wordmark { flex: 0 0 auto; }
+  .topbar > .nav-links { display: none !important; }
+  .topbar > .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex: 0 0 auto;
+    margin: 0 0 0 auto;
+    min-width: 0;
+  }
+  .topbar .status-static { display: none !important; }
+  .topbar .resume-action {
+    min-width: 76px;
+    min-height: 42px;
+    justify-content: center;
+    padding-inline: 14px;
+  }
+  .mobile-glass-menu {
+    position: relative;
+    z-index: 170;
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    margin-left: 2px;
+  }
+  .mobile-menu-trigger {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    min-height: 46px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgba(235,255,240,.34);
+    border-radius: 50%;
+    background: rgba(235,255,241,.13);
+    color: #f5fff5;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 8px 24px rgba(0,0,0,.22);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+    transition: transform .24s cubic-bezier(.2,.8,.2,1), background .24s, border-color .24s;
+  }
+  .mobile-menu-trigger > canvas { z-index: -1; }
+  .mobile-menu-trigger > .mobile-menu-icon {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    transition: transform .28s cubic-bezier(.2,.8,.2,1);
+  }
+  .mobile-menu-trigger[aria-expanded="true"] {
+    border-color: rgba(201,243,106,.72);
+    background: rgba(201,243,106,.24);
+    box-shadow: 0 0 0 4px rgba(201,243,106,.08), 0 10px 28px rgba(0,0,0,.24);
+  }
+  .mobile-menu-trigger[aria-expanded="true"] .mobile-menu-icon { transform: rotate(90deg); }
+  .mobile-menu-trigger:active { transform: scale(.92); }
+
+  .mobile-menu-surface {
+    position: absolute !important;
+    top: calc(100% + 12px) !important;
+    right: 0 !important;
+    z-index: 190 !important;
+    width: min(290px, calc(100vw - 24px)) !important;
+    padding: 8px !important;
+    border: 1px solid rgba(235,255,240,.28) !important;
+    border-radius: 26px !important;
+    background: rgba(17,27,22,.92) !important;
+    color: #f2f8f2 !important;
+    box-shadow: 0 24px 64px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.20) !important;
+    -webkit-backdrop-filter: blur(30px) saturate(185%) !important;
+    backdrop-filter: blur(30px) saturate(185%) !important;
+    transform-origin: top right;
+    animation: mobile-menu-open .32s cubic-bezier(.16,1,.3,1) both;
+  }
+  .mobile-menu-surface nav { position: relative; z-index: 2; display: grid; gap: 5px; }
+  .mobile-menu-surface nav a {
+    display: grid;
+    grid-template-columns: 30px minmax(0,1fr) 18px;
+    align-items: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 0 14px;
+    border: 1px solid transparent;
+    border-radius: 17px;
+    color: #eff8ef !important;
+    font-size: 14px;
+    font-weight: 650;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .22s, border-color .22s, transform .22s;
+  }
+  .mobile-menu-surface nav a span { color: #c9f36a !important; font: 10px var(--mono); }
+  .mobile-menu-surface nav a:active {
+    transform: scale(.98);
+    border-color: rgba(201,243,106,.24);
+    background: rgba(201,243,106,.16);
+  }
+
+  /* The toolkit intentionally uses a light surface; its chips must use dark, legible ink. */
+  .toolkit { background: #d9e4d9 !important; color: #152019 !important; }
+  .toolkit h2, .toolkit-copy, .toolkit .section-index { color: #263d2d !important; }
+  .toolkit h2 em { color: #3c6942 !important; }
+  .tool-cloud {
+    display: flex;
+    align-items: flex-start;
+    align-content: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 0;
+    padding: 18px;
+    border: 1px solid rgba(48,83,55,.24);
+    border-radius: 26px;
+    background: rgba(246,252,244,.36);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.66), 0 18px 40px rgba(42,72,47,.12);
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+    backdrop-filter: blur(22px) saturate(145%);
+  }
+  .tool-cloud > span {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 10px 15px;
+    border: 1px solid rgba(45,83,52,.34) !important;
+    border-radius: 999px;
+    background: linear-gradient(145deg, rgba(255,255,255,.88), rgba(231,243,228,.72)) !important;
+    color: #183522 !important;
+    -webkit-text-fill-color: #183522 !important;
+    opacity: 1 !important;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-shadow: none !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 7px 18px rgba(47,78,52,.13);
+    animation: chip-pop-in .58s cubic-bezier(.16,1,.3,1) both, chip-hover-drift 5.8s ease-in-out infinite !important;
+    animation-delay: calc(var(--i,0) * 38ms), calc(650ms + var(--i,0) * 38ms) !important;
+  }
+  .tool-cloud > span:active { transform: scale(.96); }
+
+  /* Social buttons are native anchors, so navigation never depends on a component's click proxy. */
+  .social-glass-links { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+  .social-glass-link {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 54px;
+    padding: 0 10px;
+    overflow: hidden;
+    border: 1px solid rgba(225,255,235,.25);
+    border-radius: 18px;
+    background: rgba(230,250,235,.10);
+    color: #f0f8f1 !important;
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 10px 26px rgba(0,0,0,.18);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    backdrop-filter: blur(22px) saturate(165%);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .22s, border-color .22s, background .22s;
+  }
+  .social-glass-link > canvas { z-index: -1; }
+  .social-glass-content {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .social-glass-link:active {
+    transform: scale(.96);
+    border-color: rgba(201,243,106,.65);
+    background: rgba(201,243,106,.20);
+  }
+
+  /* Keep touch feedback lively without relying on hover states. */
+  .featured-card:before {
+    opacity: .32 !important;
+    animation: foil-turn 18s linear infinite !important;
+  }
+  .hero-sphere { animation: sphere-float 8s ease-in-out infinite !important; }
+  .hero-art:after { animation: halo-breathe 7s ease-in-out infinite !important; }
+  .contact-glow { animation: caustic-drift 10s ease-in-out infinite alternate !important; }
+  .flow-observe i { animation: flow-pulse 2.8s ease-in-out infinite !important; }
+  .flow-observe i:nth-child(2n) { animation-delay: -.9s !important; }
+  .flow-observe i:nth-child(3n) { animation-delay: -1.7s !important; }
+  .mobile-dock {
+    border-radius: 26px !important;
+    background: rgba(16,26,22,.66) !important;
+    -webkit-backdrop-filter: blur(30px) saturate(190%) !important;
+    backdrop-filter: blur(30px) saturate(190%) !important;
+    box-shadow: 0 18px 50px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.22) !important;
+  }
+  .mobile-dock > a { min-height: 52px; border-radius: 19px; }
+  .mobile-dock > a[aria-current="location"] {
+    color: #142018 !important;
+    background: linear-gradient(145deg, #d8ff91, #aee253) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.78), 0 5px 18px rgba(176,226,87,.28);
+  }
+  .mobile-dock > a[aria-current="location"] span { color: #344a27 !important; }
+  .mobile-dock > a:focus-visible,
+  .social-glass-link:focus-visible,
+  .mobile-menu-trigger:focus-visible {
+    outline: 2px solid #c9f36a;
+    outline-offset: 3px;
+  }
+}
+@keyframes mobile-menu-open {
+  from { opacity: 0; transform: translateY(-8px) scale(.96); filter: blur(8px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes chip-pop-in {
+  from { opacity: 0; transform: translateY(14px) scale(.9); filter: blur(5px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes chip-hover-drift {
+  0%,100% { translate: 0 0; }
+  50% { translate: 0 -2px; }
+}
+@media (max-width: 430px) {
+  .social-glass-links { grid-template-columns: 1fr; }
+  .social-glass-link { justify-content: flex-start; padding-inline: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu-surface,
+  .tool-cloud > span,
+  .mobile-dock,
+  .featured-card:before,
+  .hero-sphere,
+  .hero-art:after,
+  .contact-glow,
+  .flow-observe i {
+    animation: none !important;
+    transition: none !important;
+  }
+}
