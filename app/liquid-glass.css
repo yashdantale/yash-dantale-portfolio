@@ -308,3 +308,10 @@ html, body { max-width: 100%; overflow-x: clip; }
   .touch-page-ripple { display: none !important; }
   .tool-cloud span { animation: none !important; }
 }
+
+@media (max-width: 760px) {
+  /* Keep the navbar's main actions comfortably tappable. */
+  .resume-action { min-height: 44px; height: 44px; padding-inline: 14px; }
+  .wordmark { min-height: 44px; min-width: 44px; justify-content: center; }
+  .toolkit-stack.reveal:not(.is-visible) .tool-cloud span { animation-play-state: paused; }
+}
