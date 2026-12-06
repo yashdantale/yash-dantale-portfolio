@@ -174,3 +174,51 @@ html, body { max-width: 100%; overflow-x: clip; }
   .social-tabs { display: flex; width: 100%; }
   .social-tabs button { flex: 1 1 0; min-width: 0; padding-inline: 10px; }
 }
+
+/* Navbar status is intentionally static: no marquee beside the resume action. */
+.status-static {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex: 0 1 auto;
+  min-width: 0;
+  color: #9da7a0;
+  font: 8px var(--mono);
+  letter-spacing: .09em;
+  white-space: nowrap;
+}
+.status-static i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: #c9f36a;
+  box-shadow: 0 0 10px rgba(201,243,106,.55);
+}
+/* The site's global button rule sets a 48px minimum and large padding. Undo that
+   for this compact library control so the ActionButton's measured label has room. */
+button.resume-action {
+  box-sizing: border-box;
+  min-height: 32px;
+  height: 32px;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 16px;
+  gap: 0;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: visible;
+  transform: none;
+}
+button.resume-action:hover {
+  transform: translateY(-1px);
+}
+button.resume-action:active {
+  transform: translateY(0) scale(.975);
+}
+@media (max-width: 760px) {
+  .status-static { display: none; }
+  button.resume-action { min-height: 32px; height: 32px; }
+}
