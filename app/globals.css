@@ -192,3 +192,136 @@ html{scroll-padding-top:82px;scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce) {
   .mobile-dock > a, .mobile-dock > a:before { transition: none !important; }
 }
+
+
+/* V15.3 — mobile content must never depend on scroll-reveal timing.
+   On small/touch viewports, keep every section readable even if IntersectionObserver
+   is delayed, throttled, or skipped by the browser while the page is being scrolled. */
+@media (max-width: 760px) {
+  .reveal,
+  .reveal:not(.is-visible),
+  .reveal.is-visible {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+    animation: none !important;
+    will-change: auto !important;
+  }
+
+  .experience-head,
+  .work-heading,
+  .systems-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+  }
+
+  .experience-head > .reveal,
+  .work-heading > .reveal,
+  .systems-heading > .reveal {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .experience-head h2,
+  .work-heading h2,
+  .systems-heading h2,
+  .manifesto h2,
+  .toolkit h2 {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .role-list,
+  .featured-list,
+  .build-grid,
+  .analytics-grid,
+  .metrics-grid,
+  .toolkit-layout {
+    min-width: 0;
+  }
+
+  .role-row,
+  .featured-card,
+  .build-card,
+  .analytics-card,
+  .metric-cell,
+  .toolkit-stack {
+    min-width: 0;
+  }
+
+  .role-title-line,
+  .contact-bottom,
+  .footer {
+    flex-wrap: wrap;
+  }
+
+  .tag-list,
+  .build-links,
+  .social-tabs {
+    max-width: 100%;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metrics-head {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .featured-wide {
+    grid-column: auto;
+  }
+
+  .featured-inner,
+  .featured-card:not(.featured-wide) .featured-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 190px auto;
+  }
+
+  .featured-copy {
+    padding: 24px 20px;
+  }
+
+  .project-bottom {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .project-bottom > span {
+    overflow-wrap: anywhere;
+  }
+
+  .build-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer {
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .footer > span {
+    flex: 1 1 100%;
+    order: 3;
+    line-height: 1.8;
+  }
+}
+
+@media (max-width: 390px) {
+  .section-pad { padding-left: 7vw; padding-right: 7vw; }
+  .experience-head, .work-heading, .systems-heading { gap: 18px; }
+  .role-row { grid-template-columns: minmax(0, 1fr) 18px; gap: 12px; }
+  .role-period { grid-column: 1 / -1; }
+  .role-main { min-width: 0; }
+  .role-title-line { align-items: flex-start; }
+  .current-tag { white-space: nowrap; }
+  .contact-panel { padding: 26px 20px; }
+  .contact-top { gap: 12px; flex-wrap: wrap; }
+  .social-tabs button, .social-tabs [role="radio"] { min-width: 0; }
+}
