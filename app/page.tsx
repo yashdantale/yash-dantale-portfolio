@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, ArrowRight, Mail, Menu, X, Database, Layers3, Workflow, Sparkles } from "lucide-react";
 import { GlassButton, GlassCard, GlassLayer, GlassSearch, GlassTabs } from "@/components/liquid-glass";
+import { gatherPage } from "@/components/liquid-glass/glass-gather";
 
 const roles = [
   { period: "MAY 2026 — NOW", company: "Deloitte", role: "Data Engineer 2", desc: "Building AWS infrastructure for Ataccama Data Quality at a leading U.S. banking organization, across cloud foundations, Databricks workflows and enterprise data governance.", tags: ["AWS", "Terraform", "Databricks", "Ataccama"] },
@@ -44,7 +45,22 @@ export default function Home() {
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") setMenu(false); };
+    const onPageAction = (event: MouseEvent) => {
+      if (reduceMotion || event.defaultPrevented || event.button !== 0) return;
+      const target = event.target instanceof Element
+        ? event.target.closest<HTMLElement>('button, a, [role="button"], [role="tab"], input[type="submit"], input[type="button"]')
+        : null;
+      if (!target || target.hasAttribute("disabled") || target.getAttribute("aria-disabled") === "true") return;
+      const end = gatherPage({ x: event.clientX, y: event.clientY }, {
+        span: 340,
+        haze: 8,
+        keep: target,
+      });
+      // A new click takes over the previous page ripple inside the Liquid Glass engine.
+      void end;
+    };
     document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("click", onPageAction);
     const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); } }), { threshold: .1, rootMargin: "0px 0px -4% 0px" });
     document.querySelectorAll(".reveal").forEach((el, i) => { (el as HTMLElement).style.setProperty("--reveal-index", String(i % 5)); observer.observe(el); });
     let ticking = false;
@@ -60,7 +76,7 @@ export default function Home() {
     };
     if (!reduceMotion) window.addEventListener("scroll", updateScroll, { passive: true });
     updateScroll();
-    return () => { observer.disconnect(); window.removeEventListener("scroll", updateScroll); document.removeEventListener("keydown", onKeyDown); };
+    return () => { observer.disconnect(); window.removeEventListener("scroll", updateScroll); document.removeEventListener("keydown", onKeyDown); document.removeEventListener("click", onPageAction); };
   }, []);
   return <main id="top">
     <div className="scroll-progress" aria-hidden="true"><i/></div><div className="grain" aria-hidden="true"/><header data-glass-host="" className="topbar liquid-surface liquid-nav"><GlassLayer material="tinted" tint={0.12} blur={12} swell={false} /><a className="wordmark" href="#top" aria-label="Yash Dantale home"><span>YD</span><i/></a><nav id="primary-navigation" className={menu ? "nav-links nav-open" : "nav-links"} aria-label="Main navigation"><a onClick={() => setMenu(false)} href="#approach">Approach</a><a onClick={() => setMenu(false)} href="#experience">Experience</a><a onClick={() => setMenu(false)} href="#work">Selected work</a><a onClick={() => setMenu(false)} href="#contact">Contact</a></nav><div className="nav-right"><span className="status-static"><i aria-hidden="true"/> AVAILABLE FOR THE RIGHT CONVERSATION</span><GlassButton asChild material="tinted" size="sm" pull={false} icon={<ArrowDownRight size={14}/>} className="resume-action"><a href="/resume.pdf" download="Yash-Dantale-Resume.pdf" aria-label="Download resume">Resume</a></GlassButton></div><button className="menu-toggle" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-controls="primary-navigation" aria-label={menu ? "Close menu" : "Open menu"}>{menu ? <X/> : <Menu/>}</button></header>
