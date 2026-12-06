@@ -1,3 +1,4 @@
+export { GlassInput, GlassInputError, type GlassInputProps, type GlassInputSize, type GlassInputErrorProps } from './glass-input'
 export { GlassButton, type GlassButtonProps, type GlassButtonSize } from './glass-button'
 export { GlassActionButton, type GlassActionButtonProps, type GlassActionState, type GlassActionSweep } from './glass-action-button'
 export { GlassTabs, type GlassTabsProps, type GlassTabOption } from './glass-tabs'
