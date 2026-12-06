@@ -1,0 +1,129 @@
+/* YASH PORTFOLIO V15 — immersive Liquid Glass layer
+   CSS-native glass treatment; no runtime dependency or canvas/WebGL loop. */
+:root {
+  --lg-edge: rgba(224, 255, 232, .24);
+  --lg-edge-soft: rgba(224, 255, 232, .12);
+  --lg-tint: rgba(181, 255, 203, .055);
+  --lg-shadow: 0 22px 70px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255,255,255,.16);
+  --lg-highlight: rgba(220, 255, 227, .34);
+}
+.liquid-surface {
+  position: relative;
+  isolation: isolate;
+  border-color: var(--lg-edge-soft) !important;
+  background-color: rgba(15, 22, 19, .62) !important;
+  background-image:
+    radial-gradient(120% 90% at 0% 0%, rgba(201,243,106,.13), transparent 54%),
+    radial-gradient(100% 120% at 100% 100%, rgba(155,217,190,.10), transparent 58%),
+    linear-gradient(145deg, rgba(255,255,255,.085), rgba(255,255,255,.012) 42%, rgba(201,243,106,.025)) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(155%);
+  backdrop-filter: blur(26px) saturate(155%);
+  box-shadow: var(--lg-shadow);
+  transition:
+    border-color .45s ease,
+    background-color .45s ease,
+    box-shadow .55s cubic-bezier(.2,.8,.2,1),
+    transform .55s cubic-bezier(.2,.8,.2,1);
+}
+.liquid-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(118deg, rgba(255,255,255,.16), transparent 19% 68%, rgba(201,243,106,.07)),
+    linear-gradient(180deg, rgba(255,255,255,.07), transparent 22%);
+  opacity: .7;
+  transition: opacity .45s ease;
+}
+.liquid-surface > * { position: relative; z-index: 1; }
+.liquid-surface:hover {
+  border-color: var(--lg-edge) !important;
+  background-color: rgba(20, 31, 25, .72) !important;
+  box-shadow: 0 28px 85px rgba(0,0,0,.36), 0 0 34px rgba(201,243,106,.055), inset 0 1px 0 rgba(255,255,255,.22);
+}
+.liquid-surface:hover::after { opacity: 1; }
+.liquid-nav {
+  background-color: rgba(12, 17, 15, .66) !important;
+  border-bottom-color: rgba(222,255,230,.13) !important;
+  box-shadow: 0 12px 48px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.11);
+}
+.liquid-hero-surface {
+  border-color: rgba(208,255,219,.22) !important;
+  background-color: rgba(11,18,15,.48) !important;
+  box-shadow: 0 35px 110px rgba(0,0,0,.34), 0 0 75px rgba(155,217,190,.07), inset 0 1px 0 rgba(255,255,255,.2);
+}
+.liquid-hero-surface::after {
+  background:
+    radial-gradient(ellipse at 52% 42%, rgba(201,243,106,.10), transparent 42%),
+    linear-gradient(128deg, rgba(255,255,255,.16), transparent 25% 67%, rgba(201,243,106,.09));
+  animation: liquid-caustic 13s ease-in-out infinite alternate;
+}
+.liquid-contact {
+  border-color: rgba(201,243,106,.25) !important;
+  box-shadow: 0 30px 100px rgba(0,0,0,.32), 0 0 65px rgba(201,243,106,.065), inset 0 1px 0 rgba(255,255,255,.18);
+}
+.liquid-control {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(224,255,232,.22);
+  box-shadow: 0 8px 26px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.22);
+  transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .35s ease, filter .35s ease;
+}
+.liquid-control:hover {
+  border-color: rgba(201,243,106,.58);
+  box-shadow: 0 12px 34px rgba(0,0,0,.22), 0 0 25px rgba(201,243,106,.10), inset 0 1px 0 rgba(255,255,255,.3);
+  filter: saturate(1.12);
+}
+.liquid-control:active { transform: translateY(1px) scale(.975); }
+.liquid-control::before {
+  content: "";
+  position: absolute;
+  inset: -80% auto -80% -45%;
+  width: 34%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent);
+  transform: skewX(-22deg);
+  transition: transform .8s cubic-bezier(.16,1,.3,1);
+  z-index: -1;
+}
+.liquid-control:hover::before { transform: translateX(480%) skewX(-22deg); }
+.featured-card.liquid-surface,
+.build-card.liquid-surface,
+.analytics-card.liquid-surface,
+.flow-panel.liquid-surface {
+  border-radius: 5px;
+}
+.role-row.liquid-surface {
+  background-color: rgba(15,22,19,.34) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+}
+.tool-cloud span {
+  border-color: rgba(224,255,232,.17);
+  background-image: linear-gradient(145deg, rgba(255,255,255,.09), rgba(201,243,106,.035));
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  backdrop-filter: blur(16px) saturate(145%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 8px 24px rgba(0,0,0,.12);
+}
+@keyframes liquid-caustic {
+  0% { opacity: .48; transform: translate3d(-1%, -1%, 0) scale(1); }
+  50% { opacity: .88; }
+  100% { opacity: .58; transform: translate3d(1%, 1%, 0) scale(1.025); }
+}
+@media (hover: none) {
+  .liquid-surface:hover { transform: none; }
+  .liquid-surface::after { opacity: .78; }
+}
+@media (max-width: 760px) {
+  .liquid-surface { -webkit-backdrop-filter: blur(19px) saturate(145%); backdrop-filter: blur(19px) saturate(145%); }
+  .liquid-nav { background-color: rgba(12,17,15,.82) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .liquid-surface, .liquid-surface::after, .liquid-control, .liquid-control::before { animation: none !important; transition: none !important; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-surface { background-color: rgba(15,22,19,.94) !important; }
+}
